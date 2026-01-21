@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PULSE (PLS)</title>
+<style>
+:root{
+  --bg:#050608;
+  --bg2:#0B0F14;
+  --primary:#00bfa5;
+  --accent:#00FF85;
+  --text:#FFFFFF;
+  --muted:#9CA3AF;
+  --text-bright:#E0E0E0;
+}
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui;}
+html, body{width:100%;height:100%;overflow-x:hidden;background:var(--bg);}
+canvas{display:block;position:absolute;top:0;left:0;}
+
+/* PAGE PULSE */
+body::before {
+  content:"";
+  position:fixed;
+  top:0; left:0; width:100%; height:100%;
+  background:radial-gradient(circle, rgba(0,255,133,0.03) 0%, transparent 70%);
+  pointer-events:none;
+  animation:pulseBg 2.5s infinite;
+}
+@keyframes pulseBg{
+  0%{opacity:0.03;}
+  50%{opacity:0.06;}
+  100%{opacity:0.03;}
+}
+
+/* NAVBAR */
+header{
+  position:fixed;top:0;width:100%;
+  background:rgba(5,6,8,.9);
+  border-bottom:1px solid #111;
+  backdrop-filter:blur(10px);
+  z-index:100;
+}
+.nav{max-width:1200px;margin:auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;}
+.logo{font-weight:900;font-size:22px;color:var(--primary);}
+.wallet-btn{background:none;border:1px solid var(--primary);color:var(--primary);padding:8px 18px;border-radius:10px;cursor:pointer;font-weight:600;transition:0.3s;}
+.wallet-btn:hover{background:var(--primary);color:#000;}
+
+/* SIDE MENU */
+.side-menu{position:fixed;left:20px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:50;}
+.side-dot{width:8px;height:8px;border-radius:50%;background:#333;transition:.3s;}
+.side-dot:hover{background:var(--primary);transform:scale(1.4);}
+
+/* HERO FULLSCREEN */
+.hero{position:relative;width:100%;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.hero-content{position:absolute;text-align:center;z-index:2;color:var(--text);}
+.hero-content h1{font-size:56px;}
+.hero-content span{color:var(--primary);}
+.hero-content p{margin:20px 0 40px;color:var(--muted);font-size:18px;}
+
+/* BUY BUTTON */
+.buy-btn{
+  position:relative;
+  margin-top:20px;
+  padding:16px 42px;
+  background:linear-gradient(135deg,#00FF85,#00bfa5);
+  border:none;
+  border-radius:999px;
+  font-weight:900;
+  letter-spacing:1px;
+  color:#003322;
+  cursor:pointer;
+  z-index:3;
+  box-shadow:0 10px 40px rgba(0,255,133,.8), inset 0 0 12px rgba(255,255,255,.4);
+  animation:buyPulse 2.2s infinite;
+  transition:0.3s;
+}
+.buy-btn:hover{transform:scale(1.08);box-shadow:0 18px 60px rgba(0,255,133,1);}
+@keyframes buyPulse{
+  0%{transform:scale(1);box-shadow:0 10px 40px rgba(0,255,133,.6);}
+  50%{transform:scale(1.06);box-shadow:0 14px 70px rgba(0,255,133,1);}
+  100%{transform:scale(1);box-shadow:0 10px 40px rgba(0,255,133,.6);}
+}
+
+/* SECTIONS */
+section{margin:auto;padding:100px 24px;text-align:center;}
+.title{text-align:center;font-size:36px;margin-bottom:50px;color:var(--text-bright);}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px}
+.card{background:var(--bg2);border:1px solid #111;border-radius:16px;padding:30px;color:var(--text-bright);}
+.card h3{color:var(--primary);margin-bottom:12px;font-size:22px;}
+.card p{color:var(--text-bright);font-size:16px;line-height:1.5;}
+
+/* HIGHLIGHT SECTION (RWA + Countdown) */
+.section-highlight{
+  background:rgba(0,255,133,0.05);
+  padding:60px 24px;
+  border-radius:16px;
+  margin:60px 0;
+  color:var(--text-bright);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 40px; /* spațiu între Countdown și RWA */
+}
+
+.highlight-card {
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* CENTRARE INTERIOR */
+  text-align: center;
+}
+
+.section-highlight h2{color:var(--primary);font-size:32px;margin-bottom:20px;}
+.section-highlight p{font-size:18px;line-height:1.6;}
+
+/* FOOTER */
+footer{padding:60px;text-align:center;border-top:1px solid #111;color:#fff;font-size:18px;line-height:1.8;background:var(--bg2);}
+.lower-footer{
+  background:var(--bg2);
+  padding:50px 24px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+.lower-footer .links, .lower-footer .partners{
+  display:flex;flex-wrap:wrap;gap:20px;align-items:center;
+}
+.lower-footer a{text-decoration:none;color:#fff;transition:0.3s;}
+.lower-footer a:hover{color:var(--accent);}
+.partner-icon{
+  width:50px;height:50px;background:#111;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--primary);font-weight:700;
+  font-size:14px;cursor:pointer;transition:0.3s;
+}
+.partner-icon:hover{background:var(--accent);color:#000;}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero-content h1{font-size:40px;}
+  .title{font-size:28px;}
+  .card h3{font-size:20px;}
+  .lower-footer{flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">PULSE</div>
+    <button id="walletBtn" class="wallet-btn" onclick="connectWallet()">Wallet Connect</button>
+  </div>
+</header>
+
+<div class="side-menu">
+  <a href="#hero" class="side-dot"></a>
+  <a href="#countdown" class="side-dot"></a>
+  <a href="#rwa" class="side-dot"></a>
+  <a href="#presale" class="side-dot"></a>
+  <a href="#security" class="side-dot"></a>
+  <a href="#whitepaper" class="side-dot"></a>
+  <a href="#roadmap" class="side-dot"></a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <canvas id="ekgCanvas"></canvas>
+  <div class="hero-content">
+    <h1>The <span>PULSE</span> of DeFi</h1>
+    <p>Unlock real-world liquidity with precision and control. Experience DeFi like never before.</p>
+    <button class="buy-btn">BUY PLS</button>
+  </div>
+</section>
+
+<!-- COUNTDOWN SECTION -->
+<section id="countdown" class="section-highlight">
+  <div class="highlight-card">
+    <h2>Presale Countdown</h2>
+    <p>Get ready! The PULSE (PLS) token launches soon. Secure your tokens before the end of the presale.</p>
+    <div id="timer" style="font-size:48px;font-weight:700;margin-top:20px;color:var(--primary);"></div>
+  </div>
+</section>
+
+<!-- RWA SECTION -->
+<section id="rwa" class="section-highlight">
+  <div class="highlight-card">
+    <h2>RWA Integration</h2>
+    <p>We bring real-world assets (RWA) on-chain, tokenizing tangible value and unlocking financial opportunities previously reserved for institutions. Participate in a decentralized economy backed by actual assets like loans, bonds, and real estate.</p>
+  </div>
+</section>
+
+<!-- PRESALE -->
+<section id="presale">
+  <h2 class="title">Presale</h2>
+  <div class="grid">
+    <div class="card"><h3>Early Access</h3><p>Be among the first to claim PLS tokens. Limited slots maximize your advantage.</p></div>
+    <div class="card"><h3>Fair Launch</h3><p>Transparent, community-driven launch with no hidden allocations.</p></div>
+    <div class="card"><h3>Solana Native</h3><p>Ultra-fast transactions and low fees. Seamless DeFi on Solana.</p></div>
+  </div>
+</section>
+
+<!-- SECURITY -->
+<section id="security">
+  <h2 class="title">Security</h2>
+  <div class="grid">
+    <div class="card"><h3>Audits</h3><p>Smart contracts are professionally audited for maximum security.</p></div>
+    <div class="card"><h3>Non-Custodial</h3><p>You retain full control of your assets.</p></div>
+    <div class="card"><h3>Transparency</h3><p>All protocols are open-source. Watch, verify, trust.</p></div>
+  </div>
+</section>
+
+<!-- WHITEPAPER -->
+<section id="whitepaper">
+  <h2 class="title">Whitepaper</h2>
+  <div class="grid">
+    <div class="card"><h3>Download Our Whitepaper</h3><p>Learn everything about PULSE: protocol mechanics, tokenomics, and governance. <a href="whitepaper.html" target="_blank">Read now →</a></p></div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <h2 class="title">Roadmap</h2>
+  <div class="grid">
+    <div class="card"><h3>Phase I</h3><p>Launch & liquidity pools.</p></div>
+    <div class="card"><h3>Phase II</h3><p>RWA onboarding: loans, bonds, real estate.</p></div>
+    <div class="card"><h3>Phase III</h3><p>DAO governance & ecosystem expansion.</p></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>© 2026 PULSE Protocol</footer>
+
+<div class="lower-footer">
+  <div class="links">
+    <a href="#hero">Home</a>
+    <a href="#countdown">Countdown</a>
+    <a href="#rwa">RWA</a>
+    <a href="#presale">Presale</a>
+    <a href="#security">Security</a>
+    <a href="whitepaper.html" target="_blank">Whitepaper</a>
+    <a href="#roadmap">Roadmap</a>
+  </div>
+  <div class="partners">
+    <div class="partner-icon">A</div>
+    <div class="partner-icon">B</div>
+    <div class="partner-icon">C</div>
+    <div class="partner-icon">D</div>
+  </div>
+</div>
+
+<script>
+/* WALLET CONNECT */
+let wallet=null;
+async function connectWallet(){
+  if(!window.solana||!window.solana.isPhantom){
+    alert("Install Phantom Wallet");
+    return;
+  }
+  const res=await window.solana.connect();
+  wallet=res.publicKey.toString();
+  document.getElementById("walletBtn").innerText=
+    wallet.slice(0,4)+"..."+wallet.slice(-4);
+}
+
+/* WEBGL FULLSCREEN EKG */
+const canvas = document.getElementById("ekgCanvas");
+const gl = canvas.getContext("webgl");
+function resizeCanvas(){canvas.width = window.innerWidth;canvas.height = window.innerHeight;}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+if(!gl){ alert("WebGL not supported"); }
+
+const vertexShaderSrc = `attribute vec2 a_position; void main(){ gl_Position=vec4(a_position,0,1);}`;
+const fragmentShaderSrc = `
+precision mediump float;
+uniform float u_time;
+void main(){
+  float brightness = abs(sin(u_time*2.0 + gl_FragCoord.x*0.01));
+  gl_FragColor = vec4(brightness*0.0, brightness*0.75, brightness*0.45, 1.0);
+}`;
+
+function createShader(gl,type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) console.log(gl.getShaderInfoLog(s));return s;}
+function createProgram(gl,v,f){const p=gl.createProgram();gl.attachShader(p,v);gl.attachShader(p,f);gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS)) console.log(gl.getProgramInfoLog(p));return p;}
+
+const vShader=createShader(gl,gl.VERTEX_SHADER,vertexShaderSrc);
+const fShader=createShader(gl,gl.FRAGMENT_SHADER,fragmentShaderSrc);
+const program=createProgram(gl,vShader,fShader);
+
+const posLoc=gl.getAttribLocation(program,"a_position");
+const buffer=gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+
+let points=[];for(let x=-1;x<=1;x+=0.005) points.push(x,0);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(points),gl.DYNAMIC_DRAW);
+gl.enableVertexAttribArray(posLoc);
+gl.vertexAttribPointer(posLoc,2,gl.FLOAT,false,0,0);
+
+const timeUniform=gl.getUniformLocation(program,"u_time");
+let startTime=Date.now();
+
+function render(){
+  gl.viewport(0,0,canvas.width,canvas.height);
+  gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.useProgram(program);
+  gl.uniform1f(timeUniform,(Date.now()-startTime)/1000);
+
+  const aspect=canvas.width/canvas.height;
+  let newPoints=[];for(let i=0;i<points.length;i+=2){
+    let x=points[i];
+    let xScreen=x*aspect;
+    let y=Math.sin((xScreen + ((Date.now()-startTime)/1000)*0.7)*6.0)*0.05;
+    newPoints.push(x,y);
+  }
+
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(newPoints),gl.DYNAMIC_DRAW);
+  gl.drawArrays(gl.LINE_STRIP,0,newPoints.length/2);
+
+  requestAnimationFrame(render);
+}
+render();
+
+/* COUNTDOWN TIMER */
+const countdownDate = new Date("March 8, 2026 00:00:00").getTime();
+
+function updateCountdown() {
+  const now = new Date().getTime();
+  const distance = countdownDate - now;
+
+  if(distance < 0){
+    document.getElementById("timer").innerHTML = "PRESALE ENDED";
+    clearInterval(interval);
+    return;
+  }
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000*60*60));
+  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000*60));
+  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+  document.getElementById("timer").innerHTML = 
+    `${days}d ${hours}h ${minutes}m ${seconds}s`;
+}
+
+const interval = setInterval(updateCountdown, 1000);
+updateCountdown();
+</script>
+</body>
+</html>
